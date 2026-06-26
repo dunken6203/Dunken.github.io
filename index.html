@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的名字 — 個人網站</title>
+
+<!-- 字體：標題用襯線體營造個人感，內文用清晰易讀的無襯線體 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* ====== 配色變數：之後想換色只要改這裡 ====== */
+    --color-bg: #FAF7F2;        /* 米白底色 */
+    --color-bg-alt: #F1ECE3;    /* 區塊交替底色 */
+    --color-ink: #211F1C;       /* 主文字色 */
+    --color-ink-soft: #6E665C;  /* 次要文字色 */
+    --color-accent: #B5482B;    /* 赭紅，重點色 */
+    --color-line: #DDD5C7;      /* 分隔線 */
+
+    --font-display: 'Noto Serif TC', serif;
+    --font-body: 'Inter', 'Noto Sans TC', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  a { color: var(--color-accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ====== 共用排版容器 ====== */
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section {
+    padding: 96px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .section--alt { background: var(--color-bg-alt); }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* ====== 導覽列 ====== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(250, 247, 242, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .nav__logo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav__links a {
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .nav__links a:hover { color: var(--color-accent); }
+
+  /* ====== Hero 區（自我介紹） ====== */
+  .hero {
+    padding: 140px 0 100px;
+  }
+
+  .hero__eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    margin-bottom: 20px;
+  }
+
+  .hero__title {
+    font-size: clamp(40px, 6vw, 72px);
+    margin-bottom: 24px;
+    max-width: 760px;
+  }
+
+  .hero__title em {
+    font-style: normal;
+    color: var(--color-accent);
+  }
+
+  .hero__bio {
+    font-size: 18px;
+    color: var(--color-ink-soft);
+    max-width: 560px;
+  }
+
+  .hero__photo {
+    margin-top: 48px;
+    max-width: 320px;
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+  }
+
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ====== 區塊標題共用樣式 ====== */
+  .section__heading {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 48px;
+  }
+
+  /* ====== 音樂作品區 ====== */
+  .music-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .music-item {
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    padding: 24px;
+    background: var(--color-bg);
+  }
+
+  .music-item__title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .music-item__meta {
+    font-size: 14px;
+    color: var(--color-ink-soft);
+    margin-bottom: 16px;
+  }
+
+  /* 嵌入式播放器容器：寬高比固定，內部放 iframe（Spotify / YouTube / SoundCloud 等皆可） */
+  .music-item__player {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .music-item__player iframe {
+    width: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* ====== 攝影展示區 ====== */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .photo-grid__item {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-line);
+  }
+
+  .photo-grid__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .photo-grid__item:hover img { transform: scale(1.04); }
+
+  @media (max-width: 720px) {
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ====== 部落格文章預覽（首頁少量顯示＋連到列表頁） ====== */
+  .post-preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+
+  .post-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .post-preview__title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--color-ink);
+  }
+
+  .post-preview__date {
+    font-size: 14px;
+    color: var(--color-ink-soft);
+    white-space: nowrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--color-ink);
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .btn:hover {
+    background: var(--color-ink);
+    color: var(--color-bg);
+    text-decoration: none;
+  }
+
+  /* ====== 頁尾 ====== */
+  footer {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--color-ink-soft);
+    font-size: 14px;
+  }
+
+  /* 尊重使用者「減少動態效果」設定 */
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 導覽列 ============ -->
+<nav class="nav">
+  <div class="container">
+    <a href="#top" class="nav__logo">你的名字</a>
+    <ul class="nav__links">
+      <li><a href="#about">關於我</a></li>
+      <li><a href="#music">音樂</a></li>
+      <li><a href="#photography">攝影</a></li>
+      <li><a href="blog.html">文章</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ Hero / 自我介紹 ============ -->
+<header class="hero container" id="top">
+  <div class="hero__eyebrow">嗨，我是</div>
+  <h1 class="hero__title">你的名字，<em>用文字、音符與快門</em><br>記錄生活的人。</h1>
+  <p class="hero__bio" id="about">
+    這裡簡單寫一段自我介紹：你是誰、平常在做什麼、為什麼想做這個網站。
+    兩到三句話即可，不用太長，重點是讓讀者快速認識「你」這個人。
+  </p>
+
+  <!-- 個人照片：請替換成你自己的照片網址（例如圖床、Google Drive 公開連結、Imgur 等） -->
+  <div class="hero__photo">
+    <img src="https://example.com/your-photo.jpg" alt="你的個人照片">
+  </div>
+</header>
+
+<!-- ============ 音樂作品區 ============ -->
+<section class="section section--alt" id="music">
+  <div class="container">
+    <span class="section-label">Music</span>
+    <h2 class="section__heading">音樂作品</h2>
+
+    <div class="music-list">
+
+      <!-- 音樂作品 1：用 iframe 嵌入外部音樂平台（Spotify / SoundCloud / YouTube 皆可） -->
+      <div class="music-item">
+        <div class="music-item__title">作品名稱一</div>
+        <div class="music-item__meta">創作年份 / 風格 / 簡短說明</div>
+        <div class="music-item__player">
+          <!-- 範例：Spotify 嵌入播放器，把 src 換成你自己的曲目連結 -->
+          <iframe
+            src="https://open.spotify.com/embed/track/REPLACE_WITH_YOUR_TRACK_ID"
+            height="152"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- 音樂作品 2：範例用 SoundCloud，依需求替換平台與連結 -->
+      <div class="music-item">
+        <div class="music-item__title">作品名稱二</div>
+        <div class="music-item__meta">創作年份 / 風格 / 簡短說明</div>
+        <div class="music-item__player">
+          <iframe
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/REPLACE_WITH_YOUR_TRACK&color=%23b5482b&auto_play=false"
+            height="166"
+            loading="lazy"
+            allow="autoplay">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- 可依此格式繼續複製新增更多作品 -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 攝影展示區 ============ -->
+<section class="section" id="photography">
+  <div class="container">
+    <span class="section-label">Photography</span>
+    <h2 class="section__heading">攝影作品</h2>
+
+    <!-- 攝影格狀展示：每張圖只要替換 src 網址即可，可自行增減 <div class="photo-grid__item"> -->
+    <div class="photo-grid">
+      <div class="photo-grid__item">
+        <img src="https://example.com/photo-01.jpg" alt="照片說明一" loading="lazy">
+      </div>
+      <div class="photo-grid__item">
+        <img src="https://example.com/photo-02.jpg" alt="照片說明二" loading="lazy">
+      </div>
+      <div class="photo-grid__item">
+        <img src="https://example.com/photo-03.jpg" alt="照片說明三" loading="lazy">
+      </div>
+      <div class="photo-grid__item">
+        <img src="https://example.com/photo-04.jpg" alt="照片說明四" loading="lazy">
+      </div>
+      <div class="photo-grid__item">
+        <img src="https://example.com/photo-05.jpg" alt="照片說明五" loading="lazy">
+      </div>
+      <div class="photo-grid__item">
+        <img src="https://example.com/photo-06.jpg" alt="照片說明六" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 部落格文章預覽（連到獨立的列表頁） ============ -->
+<section class="section section--alt" id="blog-preview">
+  <div class="container">
+    <span class="section-label">Writing</span>
+    <h2 class="section__heading">最新文章</h2>
+
+    <div class="post-preview-list">
+      <div class="post-preview">
+        <span class="post-preview__title">文章標題一</span>
+        <span class="post-preview__date">2026.06.20</span>
+      </div>
+      <div class="post-preview">
+        <span class="post-preview__title">文章標題二</span>
+        <span class="post-preview__date">2026.06.10</span>
+      </div>
+      <div class="post-preview">
+        <span class="post-preview__title">文章標題三</span>
+        <span class="post-preview__date">2026.05.28</span>
+      </div>
+    </div>
+
+    <a href="blog.html" class="btn">查看所有文章 →</a>
+  </div>
+</section>
+
+<!-- ============ 頁尾 ============ -->
+<footer>
+  <div class="container">
+    © 2026 你的名字．保留所有權利
+  </div>
+</footer>
+
+</body>
+</html>
