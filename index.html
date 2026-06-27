@@ -196,6 +196,38 @@
     display: block;
   }
 
+  /* 影片類型（如 YouTube）用寬高比容器，維持 16:9 比例，不會變形 */
+  .music-item__player--video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+
+  .music-item__player--video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Shorts 類型：直立 9:16 比例，並限制最大寬度，避免桌面版上影片過高 */
+  .music-item__player--shorts {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 9/16;
+    margin: 0 auto;
+  }
+
+  .music-item__player--shorts iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   /* ====== 攝影展示區 ====== */
   .photo-grid {
     display: grid;
@@ -320,36 +352,38 @@
 
     <div class="music-list">
 
-      <!-- 音樂作品 1：用 iframe 嵌入外部音樂平台（Spotify / SoundCloud / YouTube 皆可） -->
+      <!-- 音樂作品 1：YouTube Shorts 嵌入
+           轉換規則：分享連結 https://youtube.com/shorts/影片ID
+                    嵌入網址  https://www.youtube.com/embed/影片ID
+           （Shorts 和一般影片的嵌入網址格式完全相同，只取後面那段 ID） -->
       <div class="music-item">
         <div class="music-item__title">作品名稱一</div>
         <div class="music-item__meta">創作年份 / 風格 / 簡短說明</div>
-        <div class="music-item__player">
-          <!-- 範例：Spotify 嵌入播放器，把 src 換成你自己的曲目連結 -->
+        <div class="music-item__player music-item__player--shorts">
           <iframe
-            src="https://open.spotify.com/embed/track/REPLACE_WITH_YOUR_TRACK_ID"
-            height="152"
+            src="https://www.youtube.com/embed/mdfCsoEgS6M"
             loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
           </iframe>
         </div>
       </div>
 
-      <!-- 音樂作品 2：範例用 SoundCloud，依需求替換平台與連結 -->
+      <!-- 音樂作品 2：YouTube Shorts 嵌入 -->
       <div class="music-item">
         <div class="music-item__title">作品名稱二</div>
         <div class="music-item__meta">創作年份 / 風格 / 簡短說明</div>
-        <div class="music-item__player">
+        <div class="music-item__player music-item__player--shorts">
           <iframe
-            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/REPLACE_WITH_YOUR_TRACK&color=%23b5482b&auto_play=false"
-            height="166"
+            src="https://www.youtube.com/embed/Yw1zZrVAzyQ"
             loading="lazy"
-            allow="autoplay">
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
           </iframe>
         </div>
       </div>
 
-      <!-- 可依此格式繼續複製新增更多作品 -->
+      <!-- 之後若有更多作品（YouTube Shorts、一般影片、Spotify、SoundCloud 皆可），複製上面任一區塊修改即可 -->
 
     </div>
   </div>
