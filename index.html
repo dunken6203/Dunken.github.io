@@ -269,29 +269,28 @@
     border: 1px solid var(--color-line);
     border-radius: 12px;
     overflow: hidden;
-    height: 640px;           /* 固定高度讓側欄可捲動 */
+    height: 740px;
     background: var(--color-bg);
   }
 
   .tw-map-left {
-    flex: 0 0 300px;
-    padding: 20px 16px;
+    flex: 0 0 380px;
+    padding: 20px 16px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
     border-right: 1px solid var(--color-line);
-    background: var(--color-bg-alt);
+    background: #EAF2E8;   /* 淡綠底色 */
   }
 
   .tw-map-hint {
     font-size: 11px;
-    color: var(--color-ink-soft);
+    color: #5A7A55;
     letter-spacing: 0.06em;
     margin-bottom: 10px;
     align-self: flex-start;
   }
 
-  /* svg 由 D3 動態設定寬高，這裡只給 overflow */
   #tw-svg {
     width: 100%;
     flex: 1;
@@ -301,29 +300,27 @@
 
   /* D3 繪製的縣市 path */
   .tw-region {
-    fill: var(--color-bg);
-    stroke: var(--color-line);
-    stroke-width: 0.5;
+    fill: #7BB87A;           /* 台灣綠 */
+    stroke: #4E8A4D;
+    stroke-width: 0.6;
     transition: fill .18s;
     cursor: pointer;
   }
-  .tw-region:hover  { fill: #E8DDD0; }
-  .tw-region.tw-active  { fill: var(--color-accent) !important; stroke: var(--color-accent) !important; }
-  .tw-region.tw-has-photos { fill: #D4956F; stroke: #B87048; }
-  .tw-region.tw-has-photos:hover { fill: #C4845E; }
+  .tw-region:hover       { fill: #5E9E5D; }
+  .tw-region.tw-active   { fill: var(--color-accent) !important; stroke: #8C3018 !important; }
+  .tw-region.tw-has-photos       { fill: #3D7A5A; stroke: #2A5E42; }
+  .tw-region.tw-has-photos:hover { fill: #2E6A4B; }
 
-  /* D3 繪製的縣市標籤 */
   .tw-label {
     pointer-events: none;
     font-size: 8px;
-    fill: var(--color-ink-soft);
+    fill: rgba(255,255,255,0.85);
     text-anchor: middle;
     dominant-baseline: middle;
     font-family: var(--font-body);
     user-select: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,.3);
   }
-  .tw-active ~ .tw-label,
-  .tw-region.tw-active + .tw-label { fill: white; }
 
   /* 地圖圖例 */
   .tw-legend {
@@ -493,15 +490,14 @@
     line-height: 1.8;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .tw-map-wrap { flex-direction: column; height: auto; }
-    .tw-map-left { flex: none; height: 380px; border-right: none; border-bottom: 1px solid var(--color-line); }
-    .tw-panel { height: 480px; }
+    .tw-map-left { flex: none; height: 420px; border-right: none; border-bottom: 1px solid var(--color-line); }
+    .tw-panel { height: 520px; }
     .tw-photo-grid { columns: 2; }
   }
-
   @media (max-width: 560px) {
-    .tw-map-left { height: 300px; }
+    .tw-map-left { height: 320px; }
     .tw-photo-grid { columns: 2; }
   }
 
@@ -691,7 +687,7 @@
           <div class="tw-city-block" data-city="南投縣">
             <div class="tw-photo-grid">
               <div class="tw-photo-slot">
-                <img src="https://lurl.cc/cX1u5" alt="玉山登山口" loading="lazy">
+                <img src="REPLACE_nantou_01_yushan_signpost.jpg" alt="玉山登山口" loading="lazy">
               </div>
               <div class="tw-photo-slot">
                 <img src="REPLACE_nantou_02_mountain_view.jpg" alt="玉山山景" loading="lazy">
@@ -930,17 +926,73 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
-    /* 綁定照片 */
-    bindPhotoClicks();
+    /* ── 讀取 photos.json，動態注入照片 ── */
+    fetch('photos.json?v=' + Date.now())
+      .then(function (r) { return r.ok ? r.json() : Promise.reject('not found'); })
+      .then(function (data) {
+        injectPhotos(data);
+        /* 照片注入後再畫地圖（這樣 has-photos 的標記才準確） */
+        loadMap();
+      })
+      .catch(function () {
+        /* photos.json 不存在也沒關係，直接畫地圖 */
+        loadMap();
+      });
+  });
 
-    /* 載入 TopoJSON 並繪製地圖 */
+  /* ── 把 photos.json 的資料填進各縣市的 city-block ── */
+  function injectPhotos(data) {
+    var scroll = document.getElementById('tw-panel-scroll');
+    Object.keys(data).forEach(function (city) {
+      var photos = data[city];
+      if (!photos || photos.length === 0) return;
+
+      /* 找到或建立對應的 city-block */
+      var block = document.querySelector('.tw-city-block[data-city="' + city + '"]');
+      if (!block) {
+        block = document.createElement('div');
+        block.className = 'tw-city-block';
+        block.dataset.city = city;
+        scroll.appendChild(block);
+      }
+
+      /* 清除舊的格子（可能有 HTML 裡的 REPLACE_ 佔位） */
+      var grid = block.querySelector('.tw-photo-grid');
+      if (!grid) {
+        grid = document.createElement('div');
+        grid.className = 'tw-photo-grid';
+        block.appendChild(grid);
+      }
+      /* 只清除含 REPLACE_ src 的格子，保留已有真實圖的格子 */
+      grid.querySelectorAll('img[src*="REPLACE_"]').forEach(function (img) {
+        img.closest('.tw-photo-slot').remove();
+      });
+
+      /* 注入照片 */
+      photos.forEach(function (p) {
+        var slot = document.createElement('div');
+        slot.className = 'tw-photo-slot';
+        var img = document.createElement('img');
+        img.src = p.base64;
+        img.alt = p.caption || city;
+        img.loading = 'lazy';
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', function () { openLightbox(img.src, img.alt); });
+        slot.appendChild(img);
+        grid.appendChild(slot);
+      });
+    });
+  }
+
+  /* ── 載入 D3 地圖 ── */
+  function loadMap() {
     d3.json('https://taiwan.md/assets/geo/taiwan-country.topo.json')
       .then(function (topo) { drawMap(topo); })
       .catch(function (err) {
         console.error('地圖載入失敗:', err);
         document.querySelector('.tw-map-hint').textContent = '地圖載入失敗，請重新整理';
       });
-  });
+  }
 })();
 </script>
 </body>
