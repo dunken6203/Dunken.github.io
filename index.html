@@ -255,6 +255,209 @@
     .photo-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
+  /* ====== 台灣地圖攝影區 ====== */
+  .section__sub {
+    color: var(--color-ink-soft);
+    font-size: 16px;
+    margin-top: -32px;
+    margin-bottom: 48px;
+  }
+
+  .tw-map-wrap {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 500px;
+    background: var(--color-bg);
+  }
+
+  .tw-map-left {
+    flex: 0 0 340px;
+    padding: 24px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid var(--color-line);
+  }
+
+  .tw-map-hint {
+    font-size: 12px;
+    color: var(--color-ink-soft);
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+    align-self: flex-start;
+  }
+
+  #tw-svg { width: 100%; max-width: 280px; cursor: default; }
+
+  .tw-region {
+    fill: var(--color-bg-alt);
+    stroke: var(--color-line);
+    stroke-width: 0.8;
+    transition: fill .18s, stroke .18s;
+    cursor: pointer;
+  }
+
+  .tw-region:hover { fill: #E8DDD0; stroke: #C8BFAF; }
+  .tw-region.tw-active { fill: var(--color-accent) !important; stroke: var(--color-accent) !important; }
+  .tw-region.tw-visited { fill: #D4956F; stroke: #C07050; }
+  .tw-region.tw-visited:hover { fill: #C07050; }
+
+  .tw-label {
+    pointer-events: none;
+    font-size: 7px;
+    fill: var(--color-ink-soft);
+    text-anchor: middle;
+    font-family: var(--font-body);
+  }
+
+  /* 側欄 */
+  .tw-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+  }
+
+  .tw-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .tw-panel-city {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .tw-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--color-ink-soft);
+    padding: 6px 10px;
+    border-radius: 4px;
+    display: none;
+  }
+
+  .tw-close:hover { background: var(--color-bg-alt); }
+
+  .tw-panel-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: none;
+  }
+
+  .tw-city-block { display: none; }
+  .tw-city-block.tw-block-active { display: block; }
+
+  .tw-photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .tw-photo-slot {
+    aspect-ratio: 4/5;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-line);
+  }
+
+  .tw-photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s;
+  }
+
+  .tw-photo-slot:hover img { transform: scale(1.05); }
+
+  .tw-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px dashed var(--color-line);
+    background: transparent;
+  }
+
+  .tw-placeholder span {
+    font-size: 11px;
+    color: var(--color-ink-soft);
+    opacity: .6;
+    text-align: center;
+    padding: 8px;
+    line-height: 1.5;
+  }
+
+  .tw-video-slot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--color-ink);
+    border: 1px solid var(--color-line);
+    margin-bottom: 14px;
+  }
+
+  .tw-video-slot iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* 沒照片時的空狀態 */
+  .tw-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--color-ink-soft);
+    font-size: 15px;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .tw-empty-icon { font-size: 40px; opacity: .4; }
+
+  /* 預設佔位文字（未選縣市時） */
+  .tw-default-hint {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--color-ink-soft);
+    font-size: 15px;
+    text-align: center;
+    padding: 40px;
+    line-height: 1.8;
+  }
+
+  .tw-default-hint .big { font-size: 40px; opacity: .3; }
+
+  @media (max-width: 900px) {
+    .tw-map-wrap { flex-direction: column; }
+    .tw-map-left { flex: none; border-right: none; border-bottom: 1px solid var(--color-line); }
+    #tw-svg { max-width: 220px; }
+  }
+
   /* ====== 部落格文章預覽（首頁少量顯示＋連到列表頁） ====== */
   .post-preview-list {
     display: flex;
@@ -389,33 +592,294 @@
   </div>
 </section>
 
-<!-- ============ 攝影展示區 ============ -->
+<!-- ============ 攝影展示區（互動台灣地圖） ============ -->
 <section class="section" id="photography">
   <div class="container">
     <span class="section-label">Photography</span>
-    <h2 class="section__heading">攝影作品</h2>
+    <h2 class="section__heading">攝影足跡</h2>
+    <p style="color:var(--color-ink-soft);font-size:16px;margin-top:-32px;margin-bottom:48px;">點擊地圖上的縣市，查看我在那裡拍攝的照片與影片。</p>
 
-    <!-- 攝影格狀展示：每張圖只要替換 src 網址即可，可自行增減 <div class="photo-grid__item"> -->
-    <div class="photo-grid">
-      <div class="photo-grid__item">
-        <img src="https://example.com/photo-01.jpg" alt="照片說明一" loading="lazy">
+    <div class="tw-map-wrap">
+
+      <!-- 左側：台灣地圖 SVG -->
+      <div class="tw-map-left">
+        <div class="tw-map-hint">點擊縣市查看照片</div>
+        <svg id="tw-svg" viewBox="50 15 235 370" xmlns="http://www.w3.org/2000/svg" aria-label="台灣攝影足跡地圖">
+
+          <!-- 北部 -->
+          <path class="tw-region" data-name="台北市"    d="M185 70 L198 64 L208 68 L210 79 L200 86 L190 84 L182 77 Z"/>
+          <path class="tw-region" data-name="新北市"    d="M163 58 L185 52 L202 60 L210 72 L208 68 L198 64 L185 70 L182 77 L170 82 L160 74 L156 63 Z"/>
+          <path class="tw-region" data-name="基隆市"    d="M202 54 L218 50 L222 60 L212 66 L208 62 Z"/>
+          <path class="tw-region" data-name="桃園市"    d="M146 60 L160 56 L163 58 L156 63 L160 74 L152 84 L138 83 L133 70 Z"/>
+          <path class="tw-region" data-name="新竹市"    d="M133 80 L138 83 L140 92 L130 92 L128 85 Z"/>
+          <path class="tw-region" data-name="新竹縣"    d="M117 77 L133 80 L128 85 L130 92 L120 100 L108 92 L112 78 Z"/>
+
+          <!-- 中部 -->
+          <path class="tw-region" data-name="苗栗縣"    d="M108 92 L120 100 L123 114 L113 122 L100 110 L102 96 Z"/>
+          <path class="tw-region" data-name="台中市"    d="M113 122 L123 114 L138 118 L144 134 L136 148 L116 145 L108 132 Z"/>
+          <path class="tw-region" data-name="南投縣"    d="M138 118 L158 110 L176 123 L170 148 L150 162 L136 148 L144 134 Z"/>
+          <path class="tw-region" data-name="彰化縣"    d="M108 132 L116 145 L112 156 L100 152 L98 140 Z"/>
+          <path class="tw-region" data-name="雲林縣"    d="M100 152 L112 156 L114 168 L102 174 L92 166 L94 153 Z"/>
+
+          <!-- 南部 -->
+          <path class="tw-region" data-name="嘉義縣"    d="M92 166 L102 174 L106 188 L96 196 L84 192 L82 174 Z"/>
+          <path class="tw-region" data-name="嘉義市"    d="M102 174 L114 168 L118 178 L106 188 Z"/>
+          <path class="tw-region" data-name="台南市"    d="M84 192 L96 196 L106 210 L102 228 L88 234 L76 222 L78 204 Z"/>
+          <path class="tw-region" data-name="高雄市"    d="M102 228 L132 218 L150 228 L150 250 L136 270 L112 274 L88 266 L88 234 Z"/>
+          <path class="tw-region" data-name="屏東縣"    d="M136 270 L150 250 L168 256 L170 278 L156 300 L140 310 L128 298 L120 282 Z"/>
+
+          <!-- 東部 -->
+          <path class="tw-region" data-name="宜蘭縣"    d="M208 68 L228 62 L244 80 L232 104 L216 108 L200 94 L210 79 Z"/>
+          <path class="tw-region" data-name="花蓮縣"    d="M216 108 L232 104 L248 124 L252 170 L236 192 L215 180 L200 155 L170 122 L158 110 L176 93 L192 96 L200 94 Z"/>
+          <path class="tw-region" data-name="台東縣"    d="M236 192 L252 170 L268 205 L262 248 L248 270 L230 272 L216 258 L216 224 Z"/>
+          <path class="tw-region" data-name="台東縣"    d="M216 258 L248 270 L238 290 L210 295 L202 280 Z"/>
+
+          <!-- 離島 -->
+          <path class="tw-region" data-name="澎湖縣"    d="M48 198 L58 192 L64 200 L60 210 L48 208 Z"/>
+          <path class="tw-region" data-name="金門縣"    d="M60 284 L72 280 L74 288 L64 292 Z"/>
+          <path class="tw-region" data-name="連江縣"    d="M70 124 L80 120 L82 128 L72 132 Z"/>
+
+          <!-- 縣市標籤 -->
+          <text class="tw-label" x="196" y="78">台北</text>
+          <text class="tw-label" x="170" y="69">新北</text>
+          <text class="tw-label" x="213" y="59">基隆</text>
+          <text class="tw-label" x="144" y="72">桃園</text>
+          <text class="tw-label" x="121" y="130">台中</text>
+          <text class="tw-label" x="155" y="137">南投</text>
+          <text class="tw-label" x="91" y="210">台南</text>
+          <text class="tw-label" x="118" y="248">高雄</text>
+          <text class="tw-label" x="54" y="203">澎湖</text>
+          <text class="tw-label" x="67" y="288">金門</text>
+          <text class="tw-label" x="76" y="128">馬祖</text>
+          <text class="tw-label" x="231" y="85">宜蘭</text>
+          <text class="tw-label" x="232" y="150">花蓮</text>
+          <text class="tw-label" x="245" y="228">台東</text>
+          <text class="tw-label" x="105" y="88">苗栗</text>
+          <text class="tw-label" x="103" y="148">彰化</text>
+          <text class="tw-label" x="100" y="165">雲林</text>
+          <text class="tw-label" x="88" y="183">嘉義</text>
+          <text class="tw-label" x="147" y="290">屏東</text>
+          <text class="tw-label" x="141" y="72">新竹</text>
+
+        </svg>
       </div>
-      <div class="photo-grid__item">
-        <img src="https://example.com/photo-02.jpg" alt="照片說明二" loading="lazy">
-      </div>
-      <div class="photo-grid__item">
-        <img src="https://example.com/photo-03.jpg" alt="照片說明三" loading="lazy">
-      </div>
-      <div class="photo-grid__item">
-        <img src="https://example.com/photo-04.jpg" alt="照片說明四" loading="lazy">
-      </div>
-      <div class="photo-grid__item">
-        <img src="https://example.com/photo-05.jpg" alt="照片說明五" loading="lazy">
-      </div>
-      <div class="photo-grid__item">
-        <img src="https://example.com/photo-06.jpg" alt="照片說明六" loading="lazy">
-      </div>
-    </div>
+
+      <!-- 右側：照片側欄 -->
+      <div class="tw-panel" id="tw-panel">
+
+        <!-- 預設畫面（尚未點選縣市） -->
+        <div class="tw-default-hint" id="tw-default-hint">
+          <div style="font-size:48px;opacity:.25;margin-bottom:8px;">🗺️</div>
+          <div>點擊左側地圖上的縣市<br>查看我在那裡拍攝的作品</div>
+        </div>
+
+        <!-- 側欄標題（選縣市後顯示） -->
+        <div class="tw-panel-header" id="tw-panel-header" style="display:none">
+          <span class="tw-panel-city" id="tw-panel-city"></span>
+          <button class="tw-close" id="tw-close" aria-label="關閉">✕</button>
+        </div>
+
+        <!-- 照片捲動區 -->
+        <div class="tw-panel-scroll" id="tw-panel-scroll">
+
+          <!-- ══════════════════════════════════════
+               所有縣市的照片區塊
+               • data-city 需與地圖 data-name 完全一致
+               • 沒有照片的縣市留空 <div> 即可，點擊會顯示「還沒有照片」
+               ══════════════════════════════════════ -->
+
+          <!-- 台北市 -->
+          <div class="tw-city-block" data-city="台北市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>台北照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>台北照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 新北市 -->
+          <div class="tw-city-block" data-city="新北市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>新北照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>新北照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 基隆市 -->
+          <div class="tw-city-block" data-city="基隆市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>基隆照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>基隆照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 桃園市 -->
+          <div class="tw-city-block" data-city="桃園市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>桃園照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>桃園照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 新竹市 -->
+          <div class="tw-city-block" data-city="新竹市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>新竹市照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>新竹市照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 新竹縣 -->
+          <div class="tw-city-block" data-city="新竹縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>新竹縣照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>新竹縣照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 苗栗縣 -->
+          <div class="tw-city-block" data-city="苗栗縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>苗栗照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>苗栗照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 台中市 -->
+          <div class="tw-city-block" data-city="台中市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>台中照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>台中照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 南投縣 ★ 你的兩張玉山照片在這裡，換成 Imgur 網址後就會顯示 -->
+          <div class="tw-city-block" data-city="南投縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot">
+                <!-- 玉山登山口標示牌照片 — 換成你的 Imgur 網址 -->
+                <img src="REPLACE_nantou_01_yushan_signpost.jpg" alt="玉山登山口" loading="lazy">
+              </div>
+              <div class="tw-photo-slot">
+                <!-- 眺望玉山山脈照片 — 換成你的 Imgur 網址 -->
+                <img src="REPLACE_nantou_02_mountain_view.jpg" alt="玉山山景" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- 彰化縣 -->
+          <div class="tw-city-block" data-city="彰化縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>彰化照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>彰化照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 雲林縣 -->
+          <div class="tw-city-block" data-city="雲林縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>雲林照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>雲林照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 嘉義市 -->
+          <div class="tw-city-block" data-city="嘉義市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>嘉義市照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>嘉義市照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 嘉義縣 -->
+          <div class="tw-city-block" data-city="嘉義縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>嘉義縣照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>嘉義縣照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 台南市 -->
+          <div class="tw-city-block" data-city="台南市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>台南照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>台南照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 高雄市 -->
+          <div class="tw-city-block" data-city="高雄市">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>高雄照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>高雄照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 屏東縣 -->
+          <div class="tw-city-block" data-city="屏東縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>屏東照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>屏東照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 宜蘭縣 -->
+          <div class="tw-city-block" data-city="宜蘭縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>宜蘭照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>宜蘭照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 花蓮縣 -->
+          <div class="tw-city-block" data-city="花蓮縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>花蓮照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>花蓮照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 台東縣 -->
+          <div class="tw-city-block" data-city="台東縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>台東照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>台東照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 澎湖縣 -->
+          <div class="tw-city-block" data-city="澎湖縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>澎湖照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>澎湖照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 金門縣 -->
+          <div class="tw-city-block" data-city="金門縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>金門照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>金門照片 2</span></div>
+            </div>
+          </div>
+
+          <!-- 連江縣（馬祖） -->
+          <div class="tw-city-block" data-city="連江縣">
+            <div class="tw-photo-grid">
+              <div class="tw-photo-slot tw-placeholder"><span>馬祖照片 1</span></div>
+              <div class="tw-photo-slot tw-placeholder"><span>馬祖照片 2</span></div>
+            </div>
+          </div>
+
+        </div><!-- end panel-scroll -->
+
+        <!-- 沒有照片時 -->
+        <div class="tw-empty" id="tw-empty" style="display:none">
+          <div style="font-size:36px;opacity:.35;margin-bottom:8px;">📷</div>
+          <div>這個縣市還沒有照片<br>去拍一些吧！</div>
+        </div>
+
+      </div><!-- end tw-panel -->
+    </div><!-- end tw-map-wrap -->
   </div>
 </section>
 
@@ -451,5 +915,58 @@
   </div>
 </footer>
 
+<script>
+(function() {
+  var current = null;
+
+  function openCity(cityName) {
+    // 清除上一個
+    if (current) {
+      var prev = document.querySelector('.tw-region.tw-active');
+      if (prev) { prev.classList.remove('tw-active'); if (!prev.classList.contains('tw-visited-data')) prev.classList.remove('tw-visited'); }
+    }
+
+    // 高亮所有同 data-name 的路徑
+    document.querySelectorAll('.tw-region[data-name="' + cityName + '"]').forEach(function(el) {
+      el.classList.add('tw-active');
+    });
+    current = cityName;
+
+    // 顯示標題列和縣市名稱
+    document.getElementById('tw-panel-city').textContent = cityName;
+    document.getElementById('tw-panel-header').style.display = 'flex';
+
+    // 找對應的 city-block
+    var blocks = document.querySelectorAll('.tw-city-block');
+    var found = false;
+    blocks.forEach(function(b) {
+      b.classList.remove('tw-block-active');
+      if (b.dataset.city === cityName) { b.classList.add('tw-block-active'); found = true; }
+    });
+
+    document.getElementById('tw-panel-scroll').style.display = found ? 'block' : 'none';
+    document.getElementById('tw-empty').style.display = found ? 'none' : 'flex';
+    document.getElementById('tw-default-hint').style.display = 'none';
+  }
+
+  function closePanel() {
+    document.querySelectorAll('.tw-region.tw-active').forEach(function(el) { el.classList.remove('tw-active'); });
+    current = null;
+    document.getElementById('tw-panel-city').textContent = '';
+    document.getElementById('tw-panel-header').style.display = 'none';
+    document.getElementById('tw-panel-scroll').style.display = 'none';
+    document.getElementById('tw-empty').style.display = 'none';
+    document.getElementById('tw-default-hint').style.display = 'flex';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.tw-region').forEach(function(el) {
+      el.addEventListener('click', function() { openCity(el.dataset.name); });
+    });
+    var closeBtn = document.getElementById('tw-close');
+    if (closeBtn) closeBtn.addEventListener('click', closePanel);
+  });
+})();
+</script>
 </body>
 </html>
